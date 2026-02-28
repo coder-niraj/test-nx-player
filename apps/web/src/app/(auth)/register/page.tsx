@@ -17,37 +17,66 @@ import {
   FormControlLabel,
   Grid,
 } from "@mui/material";
+import { css } from "@emotion/react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export default function Index() {
-  const [tab, setTab] = useState(0); // 0 = Login, 1 = Register
-
+  // 0 = Login, 1 = Register
+  const router = useRouter()
   return (
+
     <Container maxWidth="sm" sx={{ mt: 5 }}>
-      <Paper elevation={6} sx={{ p: 4 }}>
-      
-
-        <Tabs
-          value={tab}
-          onChange={(_, v) => setTab(v)}
-          variant="fullWidth"
-          sx={{ mb: 3 }}
+      <Card variant="outlined" sx={{ p: 3 }}>
+        <Typography fontSize={"25px"} textAlign={'center'} css={css`
+          padding: 10px 10px;
+          `}>
+          Register
+        </Typography>
+        <br/>
+        <Box
+          component="form"
+          noValidate
+          sx={{ display: "flex", flexDirection: "column", gap: 2 }}
         >
-          <Tab label="Login" />
-          <Tab label="Register" />
-        </Tabs>
 
-        {tab === 0 ? (
-          // LOGIN FORM
-          <Card variant="outlined" sx={{ p: 3 }}>
-            
-            <Box
-              component="form"
-              noValidate
-              sx={{ display: "flex", flexDirection: "column", gap: 2 }}
-            >
+          <Grid container spacing={5}>
+            <Grid size={6}>
               <FormControl fullWidth>
-                <FormLabel htmlFor="email">Email</FormLabel>
+
+                <TextField
+                  id="firstName"
+                  type="text"
+                  name="firstName"
+                  placeholder="Enter First Name"
+                  autoFocus
+                  required
+                  fullWidth
+                />
+              </FormControl>
+
+            </Grid>
+            <Grid size={6}>
+              <FormControl fullWidth>
+                <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+
+                </Box>
+                <TextField
+                  id="lastName"
+                  name="lastName"
+                  placeholder="Enter Last Name"
+                  type="text"
+                  required
+
+                  fullWidth
+                />
+              </FormControl>
+            </Grid>
+
+          </Grid>
+          <Grid container spacing={5}>
+            <Grid size={6}>
+              <FormControl fullWidth>
                 <TextField
                   id="email"
                   type="email"
@@ -60,17 +89,11 @@ export default function Index() {
                 />
               </FormControl>
 
+            </Grid>
+            <Grid size={6}>
               <FormControl fullWidth>
                 <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                  <FormLabel htmlFor="password">Password</FormLabel>
-                  <Link
-                    component="button"
-                    type="button"
-                    variant="body2"
-                    sx={{ alignSelf: "baseline" }}
-                  >
-                    Forgot your password?
-                  </Link>
+
                 </Box>
                 <TextField
                   id="password"
@@ -82,104 +105,57 @@ export default function Index() {
                   fullWidth
                 />
               </FormControl>
+              
+            </Grid>
+          </Grid>
+         <Grid container >
+                       <Grid size={6}>
+         
+                         <FormControlLabel
+                           control={<Checkbox value="remember" color="primary" />}
+                           label="Show Password"
+                         />
+                       </Grid>
+                       <Grid size={6}>
+                         <Link
+                           component="button"
+                           type="button"
+                           variant="body2"
+                           css={css`padding-top:18px;`}
+                           sx={{ alignSelf: "baseline" }}
+                         >
+                           Forgot your password?
+                         </Link>
+                       </Grid>
+                     </Grid>
 
-              <FormControlLabel
-                control={<Checkbox value="remember" color="primary" />}
-                label="Show Password"
-              />
+          <Button type="submit" variant="contained" fullWidth>
+            Sign in
+          </Button>
+          <Typography sx={{ textAlign: "center" }}>
+            have an account?{" "}
+            <Link style={{ cursor: "pointer" }} onClick={() => router.push('/login')} variant="body2">
+              Sign in
+            </Link>
+          </Typography>
 
-              <Button type="submit" variant="contained" fullWidth>
-                Sign in
-              </Button>
 
-             
 
-              <Divider>or</Divider>
+          <Divider>or</Divider>
 
-              <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                <Button
-                  fullWidth
-                  variant="outlined"
-                  onClick={() => alert("Sign in with Google")}
-                >
-                  Sign in with Google
-                </Button>
-                
-              </Box>
-            </Box>
-          </Card>
-        ) : (
-          <Card variant="outlined" sx={{ p: 3 }}>
-            
-            <Box
-              component="form"
-              noValidate
-              sx={{ display: "flex", flexDirection: "column", gap: 2 }}
+          <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+            <Button
+              fullWidth
+              variant="outlined"
+              onClick={() => alert("Sign in with Google")}
             >
-              <FormControl fullWidth>
-                <FormLabel htmlFor="email">Email</FormLabel>
-                <TextField
-                  id="email"
-                  type="email"
-                  name="email"
-                  placeholder="your@email.com"
-                  autoComplete="email"
-                  autoFocus
-                  required
-                  fullWidth
-                />
-              </FormControl>
+              Sign in with Google
+            </Button>
 
-              <FormControl fullWidth>
-                <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                  <FormLabel htmlFor="password">Password</FormLabel>
-                  <Link
-                    component="button"
-                    type="button"
-                    variant="body2"
-                    sx={{ alignSelf: "baseline" }}
-                  >
-                    Forgot your password?
-                  </Link>
-                </Box>
-                <TextField
-                  id="password"
-                  name="password"
-                  placeholder="••••••"
-                  type="password"
-                  autoComplete="current-password"
-                  required
-                  fullWidth
-                />
-              </FormControl>
+          </Box>
+        </Box>
+      </Card>
 
-              <FormControlLabel
-                control={<Checkbox value="remember" color="primary" />}
-                label="Show Password"
-              />
-
-              <Button type="submit" variant="contained" fullWidth>
-                Sign up
-              </Button>
-
-             
-
-              <Divider>or</Divider>
-
-              <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                <Button
-                  fullWidth
-                  variant="outlined"
-                  onClick={() => alert("Sign in with Google")}
-                >
-                  Sign in with Google
-                </Button>
-                
-              </Box>
-            </Box>
-          </Card>
-        )}
-      </Paper>
     </Container>
   );
 }
